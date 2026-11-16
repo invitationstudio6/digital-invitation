@@ -263,34 +263,41 @@
 .invite-wrapper .iv-ribbon {
   position: absolute;
   display: block;
-  border-radius: 1px;
-  /* satin: the ridge sits off-centre and falls away to a darker selvedge */
-  background-image: linear-gradient(90deg,
-    #a9b8cc 0%, #b6c4d6 4%, #c8d5e5 11%, #dde8f4 21%, #eef5fb 30%,
-    #f7fbff 36%, #f1f6fc 44%, #e4edf7 54%, #d4dfee 66%, #c6d2e2 78%,
-    #b9c7da 89%, #b0bfd3 100%);
+  border-radius: 2px;
+  /* silk satin: off-centre specular ridge, soft color shifts, selvedge shadow */
+  background-image:
+    linear-gradient(90deg,
+      rgba(255,255,255,0.0) 0%, rgba(255,255,255,0.18) 18%, rgba(255,255,255,0.42) 33%,
+      rgba(255,255,255,0.55) 38%, rgba(255,255,255,0.28) 46%, rgba(255,255,255,0.0) 62%),
+    linear-gradient(90deg,
+      #9fb3c9 0%, #b1c4d8 6%, #c5d6e8 14%, #d9e7f4 24%, #edf5fc 32%,
+      #f8fcff 38%, #f1f7fc 44%, #deebf7 54%, #c9d9ea 66%, #b7cade 78%,
+      #a9bed4 88%, #9bb0c7 100%);
   box-shadow:
-    0 1px 2px rgba(27, 42, 74, 0.16),
-    inset 1px 0 0 rgba(255, 255, 255, 0.35),
-    inset -1px 0 0 rgba(27, 42, 74, 0.10);
+    0 2px 4px rgba(27, 42, 74, 0.18),
+    0 1px 0 rgba(255,255,255,0.25) inset,
+    inset 1px 0 0 rgba(255, 255, 255, 0.45),
+    inset -1px 0 0 rgba(27, 42, 74, 0.12);
 }
-/* the ribbon turning around the envelope edge */
+/* ribbon wrapping shadow and edge curl */
 .invite-wrapper .iv-ribbon::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg,
-    rgba(27, 42, 74, 0.26) 0%, rgba(27, 42, 74, 0) 6%,
-    rgba(27, 42, 74, 0) 94%, rgba(27, 42, 74, 0.26) 100%);
+  background:
+    linear-gradient(180deg, rgba(27,42,74,0.22) 0%, rgba(27,42,74,0.0) 10%, rgba(27,42,74,0.0) 88%, rgba(27,42,74,0.28) 100%),
+    linear-gradient(90deg, rgba(27,42,74,0.08) 0%, rgba(255,255,255,0.0) 12%, rgba(255,255,255,0.0) 88%, rgba(27,42,74,0.12) 100%);
 }
-/* fine satin ribbing */
+/* fine silk weave */
 .invite-wrapper .iv-ribbon::after {
   content: '';
   position: absolute;
   inset: 0;
-  background-image: repeating-linear-gradient(90deg,
-    rgba(255, 255, 255, 0.5) 0 1px, rgba(27, 42, 74, 0.07) 1px 2px);
-  opacity: 0.18;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.22) 0 1px, rgba(27,42,74,0.04) 1px 2px),
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.08) 0 1px, rgba(27,42,74,0.03) 1px 3px);
+  mix-blend-mode: soft-light;
+  opacity: 0.22;
 }
 .invite-wrapper .iv-ribbon-v {
   top: -1%;
@@ -305,10 +312,14 @@
   width: 102%;
   height: 21px;
   transform-origin: 0 50%;
-  background-image: linear-gradient(180deg,
-    #a9b8cc 0%, #b6c4d6 4%, #c8d5e5 11%, #dde8f4 21%, #eef5fb 30%,
-    #f7fbff 36%, #f1f6fc 44%, #e4edf7 54%, #d4dfee 66%, #c6d2e2 78%,
-    #b9c7da 89%, #b0bfd3 100%);
+  background-image:
+    linear-gradient(180deg,
+      rgba(255,255,255,0.0) 0%, rgba(255,255,255,0.16) 18%, rgba(255,255,255,0.4) 34%,
+      rgba(255,255,255,0.52) 40%, rgba(255,255,255,0.22) 48%, rgba(255,255,255,0.0) 64%),
+    linear-gradient(180deg,
+      #9fb3c9 0%, #b1c4d8 6%, #c5d6e8 14%, #d9e7f4 24%, #edf5fc 32%,
+      #f8fcff 38%, #f1f7fc 44%, #deebf7 54%, #c9d9ea 66%, #b7cade 78%,
+      #a9bed4 88%, #9bb0c7 100%);
 }
 .invite-wrapper .iv-ribbon-h::before {
   background: linear-gradient(90deg,
@@ -677,10 +688,28 @@
   overflow: hidden; 
   aspect-ratio: 4 / 3;
   perspective: 1200px;
-  min-height: 320px;
-  border-radius: 12px;
+  min-height: 340px;
+  border-radius: 14px;
   box-shadow: 0 18px 40px -20px rgba(27, 42, 74, 0.45);
-  background: #f7f3ed;
+  background: linear-gradient(180deg, #f8f4ee 0%, #efe7dc 100%);
+}
+.invite-wrapper .iv-album::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  background: linear-gradient(90deg, rgba(27,42,74,0.10) 0%, rgba(27,42,74,0.0) 8%, rgba(27,42,74,0.0) 92%, rgba(27,42,74,0.08) 100%);
+}
+.invite-wrapper .iv-album::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 50%;
+  width: 1px;
+  background: linear-gradient(180deg, rgba(27,42,74,0.0), rgba(27,42,74,0.12), rgba(27,42,74,0.0));
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0.35;
 }
 .invite-wrapper .iv-album-nav { 
   position: absolute; 
@@ -1057,139 +1086,159 @@
             <span class="iv-ribbon iv-ribbon-h"></span>
             <svg class="iv-bow" id="ivBow" viewBox="0 0 240 160" aria-hidden="true" focusable="false">
               <defs>
-                <linearGradient id="ivFbLoopG" x1="0" y1="0" x2="0.28" y2="1">
-                  <stop offset="0%" stop-color="#f2f7fd"/>
-                  <stop offset="20%" stop-color="#e2ebf7"/>
-                  <stop offset="52%" stop-color="#cfdcec"/>
-                  <stop offset="82%" stop-color="#b9c9dd"/>
-                  <stop offset="100%" stop-color="#adbfd4"/>
-                </linearGradient>
-                <linearGradient id="ivFbTailG" x1="0" y1="0" x2="1" y2="0.15">
-                  <stop offset="0%" stop-color="#9dafc5"/>
-                  <stop offset="12%" stop-color="#aec0d5"/>
-                  <stop offset="26%" stop-color="#c6d5e6"/>
-                  <stop offset="40%" stop-color="#d9e5f3"/>
-                  <stop offset="54%" stop-color="#cddbec"/>
-                  <stop offset="70%" stop-color="#bccbe0"/>
-                  <stop offset="86%" stop-color="#adbed4"/>
-                  <stop offset="100%" stop-color="#9fb1c7"/>
-                </linearGradient>
-                <linearGradient id="ivFbKnotG" x1="0.15" y1="0" x2="0.85" y2="1">
+                <!-- silk gradients -->
+                <linearGradient id="ivSilkLoop" x1="0" y1="0" x2="0.35" y2="1">
                   <stop offset="0%" stop-color="#f7fbff"/>
-                  <stop offset="34%" stop-color="#e2ebf6"/>
-                  <stop offset="70%" stop-color="#c6d4e5"/>
-                  <stop offset="100%" stop-color="#adbdd2"/>
+                  <stop offset="18%" stop-color="#e8f1fb"/>
+                  <stop offset="38%" stop-color="#d3e1f1"/>
+                  <stop offset="58%" stop-color="#bfd2e8"/>
+                  
+                  <stop offset="78%" stop-color="#adc4de"/>
+                  <stop offset="100%" stop-color="#9fb6d1"/>
                 </linearGradient>
-                <filter id="ivFbSoft" x="-50%" y="-50%" width="200%" height="200%">
-                  <feGaussianBlur stdDeviation="3.5"/>
+                <linearGradient id="ivSilkLoop2" x1="0.1" y1="0" x2="0.9" y2="1">
+                  <stop offset="0%" stop-color="#fafdff"/>
+                  <stop offset="22%" stop-color="#eaf3fc"/>
+                  <stop offset="45%" stop-color="#d6e5f4"/>
+                  <stop offset="70%" stop-color="#c1d4e8"/>
+                  <stop offset="100%" stop-color="#a9bed6"/>
+                </linearGradient>
+                <linearGradient id="ivSilkTail" x1="0" y1="0" x2="1" y2="0.2">
+                  <stop offset="0%" stop-color="#93a8c0"/>
+                  <stop offset="12%" stop-color="#abc0d6"/>
+                  <stop offset="26%" stop-color="#c7d9eb"/>
+                  <stop offset="38%" stop-color="#e4eef9"/>
+                  <stop offset="46%" stop-color="#f3f8fd"/>
+                  <stop offset="56%" stop-color="#d8e6f3"/>
+                  <stop offset="72%" stop-color="#bfd3e7"/>
+                  <stop offset="88%" stop-color="#aabfd7"/>
+                  <stop offset="100%" stop-color="#96abc3"/>
+                </linearGradient>
+                <linearGradient id="ivSilkKnot" x1="0.2" y1="0" x2="0.8" y2="1">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="28%" stop-color="#edf5fc"/>
+                  <stop offset="55%" stop-color="#d7e5f2"/>
+                  <stop offset="80%" stop-color="#bfd2e5"/>
+                  <stop offset="100%" stop-color="#a8bed5"/>
+                </linearGradient>
+                <linearGradient id="ivSilkHighlight" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
+                  <stop offset="45%" stop-color="#ffffff" stop-opacity="0.25"/>
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="ivSilkShadow" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1b2a4a" stop-opacity="0"/>
+                  <stop offset="100%" stop-color="#1b2a4a" stop-opacity="0.22"/>
+                </linearGradient>
+                <filter id="ivSilkSoft" x="-60%" y="-60%" width="220%" height="220%">
+                  <feGaussianBlur stdDeviation="4"/>
                 </filter>
-                <filter id="ivFbBlur" x="-50%" y="-50%" width="200%" height="200%">
-                  <feGaussianBlur stdDeviation="2.6"/>
+                <filter id="ivSilkBlur" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="2.2"/>
                 </filter>
-                <clipPath id="ivFbClip" clipPathUnits="userSpaceOnUse">
+                <filter id="ivSilkGrain" x="-20%" y="-20%" width="140%" height="140%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="2" result="noise"/>
+                  <feColorMatrix in="noise" type="saturate" values="0" result="mono"/>
+                  <feComponentTransfer in="mono" result="softNoise">
+                    <feFuncA type="table" tableValues="0 0.06"/>
+                  </feComponentTransfer>
+                  <feBlend in="SourceGraphic" in2="softNoise" mode="multiply"/>
+                </filter>
+                <clipPath id="ivLoopClip" clipPathUnits="userSpaceOnUse">
                   <path clip-rule="evenodd"
                         d="M-2 -12 C-24 -42 -54 -56 -76 -40 C-86 -32 -86 -14 -74 -6 C-50 4 -24 8 -2 6 Z
                            M-8 -11 C-30 -34 -56 -44 -70 -32 C-76 -27 -76 -18 -68 -13 C-50 -5 -30 0 -8 2 Z"/>
                 </clipPath>
               </defs>
 
-              <!-- the bow's shadow on the paper -->
-              <ellipse cx="120" cy="95" rx="46" ry="9" fill="#1b2a4a" opacity="0.12" filter="url(#ivFbSoft)"/>
+              <!-- cast shadow on envelope -->
+              <ellipse cx="120" cy="96" rx="54" ry="10" fill="#1b2a4a" opacity="0.14" filter="url(#ivSilkSoft)"/>
+              <ellipse cx="120" cy="90" rx="28" ry="6" fill="#1b2a4a" opacity="0.10" filter="url(#ivSilkBlur)"/>
 
-              <!-- tails -->
+              <!-- tails: silk with fold highlights and soft shadow -->
               <g class="iv-bow-tail iv-tail-l">
-                <g transform="translate(120 80) rotate(7)">
-                  <path d="M-13 1 C-17 26 -22 50 -31 71 L-14 66 L-9 78 C-4 51 4 25 14 3 Z"
-                        fill="url(#ivFbTailG)" stroke="rgba(27,42,74,0.12)" stroke-width="0.7"/>
-                  <path d="M-2 3 C-8 26 -15 50 -22 68" fill="none"
-                        stroke="rgba(27,42,74,0.14)" stroke-width="1.4" filter="url(#ivFbBlur)"/>
-                  <path d="M-11 2 C-15 26 -20 49 -27 68" fill="none"
-                        stroke="rgba(255,255,255,0.32)" stroke-width="2" filter="url(#ivFbBlur)"/>
+                <g transform="translate(120 80) rotate(8)">
+                  <path d="M-14 2 C-18 28 -24 52 -34 74 L-16 68 L-10 82 C-4 54 5 27 15 4 Z"
+                        fill="url(#ivSilkTail)" stroke="rgba(27,42,74,0.10)" stroke-width="0.6"/>
+                  <path d="M-10 4 C-15 30 -22 54 -30 72" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.8" stroke-linecap="round" filter="url(#ivSilkBlur)"/>
+                  <path d="M-2 4 C-8 30 -16 54 -24 72" fill="none" stroke="rgba(27,42,74,0.16)" stroke-width="1.6" stroke-linecap="round" filter="url(#ivSilkBlur)"/>
+                  <path d="M-13 3 C-17 28 -23 52 -32 72" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1" stroke-linecap="round"/>
+                  <path d="M-14 2 C-18 28 -24 52 -34 74 L-16 68 L-10 82 C-4 54 5 27 15 4 Z" fill="url(#ivSilkShadow)" opacity="0.18"/>
                 </g>
               </g>
               <g class="iv-bow-tail iv-tail-r">
-                <g transform="translate(120 80) scale(-1 1) rotate(7)">
-                  <path d="M-13 1 C-17 26 -22 50 -31 71 L-14 66 L-9 78 C-4 51 4 25 14 3 Z"
-                        fill="url(#ivFbTailG)" stroke="rgba(27,42,74,0.12)" stroke-width="0.7"/>
-                  <path d="M-2 3 C-8 26 -15 50 -22 68" fill="none"
-                        stroke="rgba(27,42,74,0.14)" stroke-width="1.4" filter="url(#ivFbBlur)"/>
-                  <path d="M-11 2 C-15 26 -20 49 -27 68" fill="none"
-                        stroke="rgba(255,255,255,0.32)" stroke-width="2" filter="url(#ivFbBlur)"/>
+                <g transform="translate(120 80) scale(-1 1) rotate(8)">
+                  <path d="M-14 2 C-18 28 -24 52 -34 74 L-16 68 L-10 82 C-4 54 5 27 15 4 Z"
+                        fill="url(#ivSilkTail)" stroke="rgba(27,42,74,0.10)" stroke-width="0.6"/>
+                  <path d="M-10 4 C-15 30 -22 54 -30 72" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.8" stroke-linecap="round" filter="url(#ivSilkBlur)"/>
+                  <path d="M-2 4 C-8 30 -16 54 -24 72" fill="none" stroke="rgba(27,42,74,0.16)" stroke-width="1.6" stroke-linecap="round" filter="url(#ivSilkBlur)"/>
+                  <path d="M-13 3 C-17 28 -23 52 -32 72" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1" stroke-linecap="round"/>
+                  <path d="M-14 2 C-18 28 -24 52 -34 74 L-16 68 L-10 82 C-4 54 5 27 15 4 Z" fill="url(#ivSilkShadow)" opacity="0.18"/>
                 </g>
               </g>
 
-              <!-- left loop: soft contact shadow, ribbon body, satin sheen, faint edge -->
+              <!-- left loop: dimensional silk with inner fold, highlight, and edge shadow -->
               <g class="iv-bow-loop iv-loop-lt">
                 <g transform="translate(120 80) rotate(14)">
-                  <ellipse cx="-4" cy="0" rx="15" ry="11" fill="#1b2a4a" opacity="0.13" filter="url(#ivFbSoft)"/>
+                  <ellipse cx="-5" cy="2" rx="17" ry="12" fill="#1b2a4a" opacity="0.12" filter="url(#ivSilkSoft)"/>
                   <path d="M-2 -12 C-24 -42 -54 -56 -76 -40 C-86 -32 -86 -14 -74 -6 C-50 4 -24 8 -2 6 Z
                            M-8 -11 C-30 -34 -56 -44 -70 -32 C-76 -27 -76 -18 -68 -13 C-50 -5 -30 0 -8 2 Z"
-                        transform="translate(0 3.4)" fill="#9fb2c8" opacity="0.42" fill-rule="evenodd"/>
+                        transform="translate(0 3.8)" fill="#93a8c2" opacity="0.38" fill-rule="evenodd"/>
                   <path d="M-2 -12 C-24 -42 -54 -56 -76 -40 C-86 -32 -86 -14 -74 -6 C-50 4 -24 8 -2 6 Z
                            M-8 -11 C-30 -34 -56 -44 -70 -32 C-76 -27 -76 -18 -68 -13 C-50 -5 -30 0 -8 2 Z"
-                        fill="url(#ivFbLoopG)" fill-rule="evenodd"/>
-                  <g clip-path="url(#ivFbClip)">
-                    <path d="M-8 -15 C-26 -40 -52 -52 -74 -38" fill="none"
-                          stroke="#ffffff" stroke-width="8" stroke-linecap="round"
-                          opacity="0.55" filter="url(#ivFbBlur)"/>
-                    <path d="M-10 -9 C-34 -28 -56 -36 -70 -28" fill="none"
-                          stroke="#1b2a4a" stroke-width="6" stroke-linecap="round"
-                          opacity="0.14" filter="url(#ivFbBlur)"/>
-                    <path d="M-76 -41 C-82 -36 -84 -26 -79 -17" fill="none"
-                          stroke="#ffffff" stroke-width="5" stroke-linecap="round"
-                          opacity="0.6" filter="url(#ivFbBlur)"/>
+                        fill="url(#ivSilkLoop2)" fill-rule="evenodd"/>
+                  <g clip-path="url(#ivLoopClip)">
+                    <path d="M-6 -16 C-26 -42 -54 -54 -76 -38" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity="0.5" filter="url(#ivSilkBlur)"/>
+                    <path d="M-10 -8 C-34 -28 -56 -36 -70 -28" fill="none" stroke="#1b2a4a" stroke-width="7" stroke-linecap="round" opacity="0.13" filter="url(#ivSilkBlur)"/>
+                    <path d="M-78 -40 C-84 -34 -84 -24 -78 -16" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.55" filter="url(#ivSilkBlur)"/>
+                    <path d="M-18 -2 C-34 -10 -52 -14 -66 -14" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.25" filter="url(#ivSilkBlur)"/>
                   </g>
                   <path d="M-8 -11 C-30 -34 -56 -44 -70 -32 C-76 -27 -76 -18 -68 -13 C-50 -5 -30 0 -8 2 Z"
-                        fill="none" stroke="rgba(27,42,74,0.14)" stroke-width="1.3" filter="url(#ivFbBlur)"/>
+                        fill="none" stroke="rgba(27,42,74,0.16)" stroke-width="1.4" filter="url(#ivSilkBlur)"/>
                   <path d="M-2 -12 C-24 -42 -54 -56 -76 -40 C-86 -32 -86 -14 -74 -6 C-50 4 -24 8 -2 6 Z
                            M-8 -11 C-30 -34 -56 -44 -70 -32 C-76 -27 -76 -18 -68 -13 C-50 -5 -30 0 -8 2 Z"
-                        fill="none" stroke="rgba(27,42,74,0.10)" stroke-width="0.7" fill-rule="evenodd"/>
+                        fill="none" stroke="rgba(27,42,74,0.12)" stroke-width="0.7" fill-rule="evenodd"/>
+                  <path d="M-2 -12 C-24 -42 -54 -56 -76 -40 C-86 -32 -86 -14 -74 -6 C-50 4 -24 8 -2 6 Z"
+                        fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="0.8"/>
                 </g>
               </g>
 
               <!-- right loop -->
               <g class="iv-bow-loop iv-loop-rt">
                 <g transform="translate(120 80) scale(-1 1) rotate(14)">
-                  <ellipse cx="-4" cy="0" rx="15" ry="11" fill="#1b2a4a" opacity="0.13" filter="url(#ivFbSoft)"/>
+                  <ellipse cx="-5" cy="2" rx="17" ry="12" fill="#1b2a4a" opacity="0.12" filter="url(#ivSilkSoft)"/>
                   <path d="M-2 -12 C-24 -42 -54 -56 -76 -40 C-86 -32 -86 -14 -74 -6 C-50 4 -24 8 -2 6 Z
                            M-8 -11 C-30 -34 -56 -44 -70 -32 C-76 -27 -76 -18 -68 -13 C-50 -5 -30 0 -8 2 Z"
-                        transform="translate(0 3.4)" fill="#9fb2c8" opacity="0.42" fill-rule="evenodd"/>
+                        transform="translate(0 3.8)" fill="#93a8c2" opacity="0.38" fill-rule="evenodd"/>
                   <path d="M-2 -12 C-24 -42 -54 -56 -76 -40 C-86 -32 -86 -14 -74 -6 C-50 4 -24 8 -2 6 Z
                            M-8 -11 C-30 -34 -56 -44 -70 -32 C-76 -27 -76 -18 -68 -13 C-50 -5 -30 0 -8 2 Z"
-                        fill="url(#ivFbLoopG)" fill-rule="evenodd"/>
-                  <g clip-path="url(#ivFbClip)">
-                    <path d="M-8 -15 C-26 -40 -52 -52 -74 -38" fill="none"
-                          stroke="#ffffff" stroke-width="8" stroke-linecap="round"
-                          opacity="0.55" filter="url(#ivFbBlur)"/>
-                    <path d="M-10 -9 C-34 -28 -56 -36 -70 -28" fill="none"
-                          stroke="#1b2a4a" stroke-width="6" stroke-linecap="round"
-                          opacity="0.14" filter="url(#ivFbBlur)"/>
-                    <path d="M-76 -41 C-82 -36 -84 -26 -79 -17" fill="none"
-                          stroke="#ffffff" stroke-width="5" stroke-linecap="round"
-                          opacity="0.6" filter="url(#ivFbBlur)"/>
+                        fill="url(#ivSilkLoop2)" fill-rule="evenodd"/>
+                  <g clip-path="url(#ivLoopClip)">
+                    <path d="M-6 -16 C-26 -42 -54 -54 -76 -38" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity="0.5" filter="url(#ivSilkBlur)"/>
+                    <path d="M-10 -8 C-34 -28 -56 -36 -70 -28" fill="none" stroke="#1b2a4a" stroke-width="7" stroke-linecap="round" opacity="0.13" filter="url(#ivSilkBlur)"/>
+                    <path d="M-78 -40 C-84 -34 -84 -24 -78 -16" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.55" filter="url(#ivSilkBlur)"/>
+                    <path d="M-18 -2 C-34 -10 -52 -14 -66 -14" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.25" filter="url(#ivSilkBlur)"/>
                   </g>
                   <path d="M-8 -11 C-30 -34 -56 -44 -70 -32 C-76 -27 -76 -18 -68 -13 C-50 -5 -30 0 -8 2 Z"
-                        fill="none" stroke="rgba(27,42,74,0.14)" stroke-width="1.3" filter="url(#ivFbBlur)"/>
+                        fill="none" stroke="rgba(27,42,74,0.16)" stroke-width="1.4" filter="url(#ivSilkBlur)"/>
                   <path d="M-2 -12 C-24 -42 -54 -56 -76 -40 C-86 -32 -86 -14 -74 -6 C-50 4 -24 8 -2 6 Z
                            M-8 -11 C-30 -34 -56 -44 -70 -32 C-76 -27 -76 -18 -68 -13 C-50 -5 -30 0 -8 2 Z"
-                        fill="none" stroke="rgba(27,42,74,0.10)" stroke-width="0.7" fill-rule="evenodd"/>
+                        fill="none" stroke="rgba(27,42,74,0.12)" stroke-width="0.7" fill-rule="evenodd"/>
+                  <path d="M-2 -12 C-24 -42 -54 -56 -76 -40 C-86 -32 -86 -14 -74 -6 C-50 4 -24 8 -2 6 Z"
+                        fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="0.8"/>
                 </g>
               </g>
 
-              <!-- knot: a soft fabric bundle, not a buckle -->
+              <!-- knot: gathered silk with folds and sheen -->
               <g class="iv-bow-knot">
-                <ellipse cx="120" cy="89" rx="16" ry="5" fill="#1b2a4a" opacity="0.22" filter="url(#ivFbSoft)"/>
-                <path d="M107 72 C107 67.5 112 65.5 120 65.5 C128 65.5 133 67.5 133 72 C133 74 131.4 75 130.4 76.4 C131.4 77.8 133 79 133 82 C133 86.5 128 88.5 120 88.5 C112 88.5 107 86.5 107 82 C107 79 108.6 77.8 109.6 76.4 C108.6 75 107 74 107 72 Z"
-                      fill="url(#ivFbKnotG)"/>
-                <path d="M108.4 78.4 C113.6 80.9 126.4 80.9 131.6 78.4" fill="none"
-                      stroke="rgba(27,42,74,0.26)" stroke-width="1.1"/>
-                <path d="M108.4 77.1 C113.6 79.6 126.4 79.6 131.6 77.1" fill="none"
-                      stroke="rgba(255,255,255,0.8)" stroke-width="0.8"/>
-                <path d="M111 68 C114 66 118 65.4 121 65.6" fill="none"
-                      stroke="rgba(255,255,255,0.7)" stroke-width="1.6"
-                      stroke-linecap="round" filter="url(#ivFbBlur)"/>
-                <path d="M107 72 C107 67.5 112 65.5 120 65.5 C128 65.5 133 67.5 133 72 C133 74 131.4 75 130.4 76.4 C131.4 77.8 133 79 133 82 C133 86.5 128 88.5 120 88.5 C112 88.5 107 86.5 107 82 C107 79 108.6 77.8 109.6 76.4 C108.6 75 107 74 107 72 Z"
-                      fill="none" stroke="rgba(27,42,74,0.10)" stroke-width="0.7"/>
+                <ellipse cx="120" cy="90" rx="18" ry="6" fill="#1b2a4a" opacity="0.2" filter="url(#ivSilkSoft)"/>
+                <path d="M105 73 C105 67 111 64.5 120 64.5 C129 64.5 135 67 135 73 C135 75.2 133 76.6 131.8 78 C133 79.4 135 80.8 135 83 C135 88.5 129 90.5 120 90.5 C111 90.5 105 88.5 105 83 C105 80.8 107 79.4 108.2 78 C107 76.6 105 75.2 105 73 Z"
+                      fill="url(#ivSilkKnot)" stroke="rgba(27,42,74,0.10)" stroke-width="0.6"/>
+                <path d="M107.5 79.2 C113.5 82.2 126.5 82.2 132.5 79.2" fill="none" stroke="rgba(27,42,74,0.22)" stroke-width="1.2"/>
+                <path d="M107.5 77.8 C113.5 80.6 126.5 80.6 132.5 77.8" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="0.9"/>
+                <path d="M108.5 74.5 C113 76.2 127 76.2 131.5 74.5" fill="none" stroke="rgba(27,42,74,0.12)" stroke-width="0.8"/>
+                <path d="M110 67.5 C114 65.5 118 65 122 65.5" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.8" stroke-linecap="round" filter="url(#ivSilkBlur)"/>
+                <path d="M115 84 C118 85.2 122 85.2 125 84" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" stroke-linecap="round" filter="url(#ivSilkBlur)"/>
               </g>
             </svg>
           </div>
