@@ -699,7 +699,7 @@
   text-decoration: none;
   cursor: pointer;
 }
-.invite-wrapper .iv-album-nav:hover { background: rgba(27,42,74,0.8); }
+.invite-wrapper .iv-album-nav:hover { background: rgba(27,42,74,0.9); transform: translateY(-50%) scale(1.05); }
 .invite-wrapper .iv-album-nav.prev { left: 18px; }
 .invite-wrapper .iv-album-nav.next { right: 18px; }
 .invite-wrapper .iv-album-page { 
@@ -707,15 +707,18 @@
   inset: 0; 
   opacity: 0; 
   visibility: hidden; 
-  transform: translateX(30px) rotateY(-8deg) scale(0.98);
+  transform: rotateY(-90deg);
   transform-origin: left center;
-  transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease; 
+  transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1), opacity 0.4s ease, visibility 0.4s ease; 
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   background: #fff;
+  will-change: transform, opacity;
 }
 .invite-wrapper .iv-album-page.active { 
   opacity: 1; 
   visibility: visible; 
-  transform: translateX(0) rotateY(0deg) scale(1);
+  transform: rotateY(0deg);
   z-index: 2;
 }
 .invite-wrapper .iv-album-page img { 
@@ -1429,8 +1432,7 @@
       <a href="#ivRsvp" class="iv-navlink">RSVP</a>
     </nav>
   </div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">/* Trigger: RSVP comment removed */
-</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 /* ========================================================================
    French Blue Wedding Invitation — vanilla JS
@@ -1442,7 +1444,7 @@
   if (wrapper) {
     wrapper.classList.remove('iv-no-js');
     wrapper.classList.add('iv-js');
-  }
+    }
 
   /* ---------- Section 1 — satin ribbon unties, then the envelope opens ---------- */
   var overlay = document.getElementById('ivEnvOverlay');
@@ -1458,7 +1460,7 @@
     initMaps();
     observeReveals();
     observeNav();
-  }
+    }
 
   function playOpenSequence() {
     if (busy) return;
@@ -1482,7 +1484,7 @@
     /* 3 — fade the envelope away and reveal the invitation */
     setTimeout(function () { overlay.classList.add('iv-env--reveal'); }, 3600);
     setTimeout(finishReveal, 4350);
-  }
+    }
 
   if (overlay) {
     overlay.addEventListener('pointerup', playOpenSequence);
@@ -1491,8 +1493,8 @@
         e.preventDefault();
         playOpenSequence();
       }
-    });
-  }
+      });
+    }
 
   /* ---------- Section 3 — Live countdown ---------- */
   function startCountdown() {
@@ -1525,7 +1527,7 @@
     }
     tick();
     timer = setInterval(tick, 1000);
-  }
+    }
   /* ---------- Section 4 — Interactive maps (Leaflet) ---------- */
   function initMaps() {
     if (typeof L === 'undefined') {
@@ -1558,7 +1560,7 @@
     } catch (e) {
       console.warn('Map init failed:', e);
     }
-  }
+    }
 
   /* ---------- Reveal sections on scroll ---------- */
   function observeReveals() {
@@ -1577,8 +1579,8 @@
       } else {
         io.observe(el);
       }
-    });
-  }
+      });
+    }
 
   /* ---------- Sticky bottom nav: scroll spy + smooth scroll ---------- */
   function observeNav() {
@@ -1596,15 +1598,15 @@
     ids.forEach(function (id) {
       var el = document.getElementById(id);
       if (el) io.observe(el);
-    });
+      });
     links.forEach(function (a) {
       a.addEventListener('click', function (e) {
         e.preventDefault();
         var el = document.getElementById(a.getAttribute('href').slice(1));
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
-    });
-  }
+      });
+    }
 
   /* ---------- FAQ accordion ---------- */
   document.querySelectorAll('#ivApp .iv-accordion-head').forEach(function (btn) {
@@ -1613,8 +1615,8 @@
       var panel = document.getElementById(btn.getAttribute('aria-controls'));
       btn.setAttribute('aria-expanded', !expanded);
       panel.classList.toggle('open', !expanded);
+      });
     });
-  });
 
   /* ---------- Section 5 — gallery lightbox ---------- */
   var lb = document.getElementById('ivLightbox');
@@ -1626,7 +1628,7 @@
     lb.classList.remove('open');
     lb.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
-  }
+    }
   function openLightbox(src, alt) {
     if (!lb || !lbImg || !src) return;
     lbImg.src = src;
@@ -1635,26 +1637,26 @@
     lb.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     if (lbClose) lbClose.focus();
-  }
+    }
 
   document.querySelectorAll('#ivApp .iv-gallery-item img[data-full]').forEach(function (img) {
     img.addEventListener('click', function () {
       openLightbox(this.getAttribute('data-full'), this.alt);
-    });
+      });
     img.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         openLightbox(this.getAttribute('data-full'), this.alt);
       }
+      });
     });
-  });
   if (lb) {
     lb.addEventListener('click', function (e) { if (e.target === lb) closeLightbox(); });
-  }
+    }
   if (lbClose) lbClose.addEventListener('click', closeLightbox);
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') closeLightbox();
-  });
+    });
 
   /* ---------- Section 8 — RSVP form ---------- */
   var form = document.getElementById('ivRsvpForm');
@@ -1662,7 +1664,7 @@
   var rsvpBtn = document.getElementById('ivRsvpBtn');
   if (form) {
     form.addEventListener('submit', function (e) {
-      e.preventDefault();
+        e.preventDefault();
       var data = new FormData(form);
       var yes = data.get('attendance') === 'yes';
       rsvpBtn.textContent = 'SENDING…';
@@ -1680,71 +1682,73 @@
           form.reset();
         }, 3500);
       }, 900);
-    });
-  }
+      });
+    }
 })();
   /* ---------- Section 5 — album flipper ---------- */
-  var album = document.querySelector('.iv-album');
-  var pages = document.querySelectorAll('.iv-album-page');
-  var navs = document.querySelectorAll('.iv-album-nav');
-  var indicators = document.querySelectorAll('.iv-album-indicator');
-  var current = 0;
-  var numPages = pages.length;
+  (function initAlbum() {
+    var album = document.querySelector('.iv-album');
+    if (!album) return;
+    var pages = album.querySelectorAll('.iv-album-page');
+    var navs = album.querySelectorAll('.iv-album-nav');
+    var indicators = album.querySelectorAll('.iv-album-indicator');
+    var current = 0;
+    var numPages = pages.length;
+    if (!numPages) return;
 
-  function showPage(i) {
-    current = (i + numPages) % numPages;
-    pages.forEach(function (p, idx) {
-      p.classList.toggle('active', idx === current);
-    });
-    indicators.forEach(function (ind, idx) {
-      ind.classList.toggle('active', idx === current);
-    });
-  }
-
-  function nextPage() { showPage(current + 1); }
-  function prevPage() { showPage(current - 1); }
-
-  navs.forEach(function (n) {
-    n.addEventListener('click', function (e) {
-      e.preventDefault();
-      if (n.classList.contains('next')) nextPage();
-      else prevPage();
-    });
-  });
-
-  indicators.forEach(function (ind) {
-    ind.addEventListener('click', function () {
-      var idx = Array.from(indicators).indexOf(ind);
-      showPage(idx);
-    });
-  });
-
-  // Swipe support for touch devices
-  var startX = 0;
-  album.addEventListener('touchstart', function (e) {
-    startX = e.touchStartX || e.originalEvent.touches[0].clientX;
-  });
-  album.addEventListener('touchend', function (e) {
-    var endX = e.touchEndX || e.originalEvent.changedTouches[0].clientX;
-    var diff = startX - endX;
-    if (Math.abs(diff) > 30) {
-      if (diff > 0) nextPage();
-      else prevPage();
+    function showPage(i) {
+      current = (i + numPages) % numPages;
+      pages.forEach(function (p, idx) {
+        p.classList.toggle('active', idx === current);
+      });
+      indicators.forEach(function (ind, idx) {
+        ind.classList.toggle('active', idx === current);
+      });
     }
-  });
 
-  // Click anywhere on active page to go forward
-  pages.forEach(function (page) {
-    page.addEventListener('click', function () {
-      if (!page.classList.contains('active')) return;
-      nextPage();
+    function nextPage() { showPage(current + 1); }
+    function prevPage() { showPage(current - 1); }
+
+    navs.forEach(function (n) {
+      n.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (n.classList.contains('next')) nextPage();
+        else prevPage();
+      });
     });
-  });
 
-  // Init: show first page
-  showPage(0);
-  ;
-/* Trigger: RSVP comment removed */
+    indicators.forEach(function (ind) {
+      ind.addEventListener('click', function () {
+        var idx = Array.from(indicators).indexOf(ind);
+        showPage(idx);
+      });
+    });
+
+    // Swipe support for touch devices
+    var startX = 0;
+    album.addEventListener('touchstart', function (e) {
+      startX = (e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : (e.touches && e.touches[0] ? e.touches[0].clientX : 0));
+    });
+    album.addEventListener('touchend', function (e) {
+      var endX = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : startX;
+      var diff = startX - endX;
+      if (Math.abs(diff) > 30) {
+        if (diff > 0) nextPage();
+        else prevPage();
+    }
+    });
+
+    // Click anywhere on active page to go forward
+    pages.forEach(function (page) {
+      page.addEventListener('click', function () {
+        if (!page.classList.contains('active')) return;
+        nextPage();
+      });
+    });
+
+    // Init: show first page
+    showPage(0);
+    })();
 </script>
 </div>
 </body>
