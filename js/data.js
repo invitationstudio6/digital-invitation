@@ -352,6 +352,17 @@ const LUNA_TEMPLATES = [
         preview: { eyebrow: "TOY DƏVƏTNAMƏSİ", names: ["Tural", "Aysel"], date: "20 · 12 · 2026", message: "Sevgi hekayəmizin ən möhtəşəm səhifəsini sizinlə birlikdə yazmaq istəyirik.", venue: "Four Seasons Baku", location: "Bakı, Azərbaycan", theme: "dark" }
     },
     {
+        id: "velvet-jewel-box", name: "Velvet Jewel Box", category: "wedding", style: "Lüks · Kinematik", galleryStyle: "fullscreen", openingStyle: "velvet-box",
+        animationStyle: "luxury",
+        thumbnail: "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=600&q=85",
+        cover: "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=1800&q=90",
+        minPackage: "luxury", packages: ["luxury"],
+        featured: true,
+        design: { primaryColor: "#1a3a2e", secondaryColor: "#c9a86a", font: "Cormorant Garamond" },
+        layoutConfig: { sectionOrder: ["hero","story","gallery","details","countdown","rsvp"], heroType: "hero-style-luxury", backgroundStyle: "dark", openingType: "velvet-box" },
+        preview: { eyebrow: "CÜCƏ SANDIQI İÇİNDƏ", names: ["Nigar", "Elvin"], date: "20 · 10 · 2026", message: "Gözəl bir hekayə açılmaqdır. Bu cücə sandığın içində sizinlə bölüşmək istədiyimiz sır olan unudulmaz bir gecə gözləyir.", venue: "Crystal Hall", location: "Bakı, Azərbaycan", theme: "velvet-jewel-box" }
+    },
+    {
         id: "blossom", name: "Blossom", category: "wedding", style: "Origami · Zərif", galleryStyle: "masonry", openingStyle: "origami-lotus",
         animationStyle: "floral",
         thumbnail: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=85",
@@ -1625,7 +1636,8 @@ var LUNA_CURATED_PALETTES = {
     olivia: { c1: "#B49A8E", c2: "#D8C0B0" },
     elan: { c1: "#A88A5A", c2: "#C8B090" },
     romantic: { c1: "#C4879A", c2: "#E0B8C8" },
-    luxury: { c1: "#C8A870", c2: "#8A6A3A" }
+    luxury: { c1: "#C8A870", c2: "#8A6A3A" },
+    "velvet-jewel-box": { c1: "#1a3a2e", c2: "#c9a86a" }
 };
 
 /* Returns {c1, c2}: two harmonically-related colours for a template. */
@@ -1655,7 +1667,7 @@ function lunaOpeningInfo(tpl) {
         "ribbon":{"emoji":"🎀","label":"Lent"},"wood-door":{"emoji":"🪵","label":"Taxta qapı"},"typewriter":{"emoji":"⌨️","label":"Makina"},
         "candlelight":{"emoji":"🕯️","label":"Şam"},"winter-drift":{"emoji":"❄️","label":"Qar"},"royal-scroll":{"emoji":"📜","label":"Tür"},
         "magic-wand":{"emoji":"🪄","label":"Sehir"},"glowing-door":{"emoji":"🚪✨","label":"İşıq qapı"},"ancient-forest":{"emoji":"🌲","label":"Meşə"},
-        "old-book":{"emoji":"📖","label":"Köhnə kitab"}
+        "old-book":{"emoji":"📖","label":"Köhnə kitab"},"velvet-box":{"emoji":"💎","label":"Cücə sandığı"}
     };
     var type = null;
     if (tpl) {

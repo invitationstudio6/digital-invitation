@@ -25,7 +25,8 @@ var params =
             "old-book":"oldBookScene","golden-ring":"goldRingScene","origami-lotus":"lotusScene",
             "card-unfolds":"cardUnfoldScene","flowers-bloom":"bloomScene","butterfly":"butterflyScene",
             "gold-sparkles":"goldSparkleScene","polaroid":"polaroidScene","champagne":"champagneScene",
-            "confetti":"confettiScene","card-3d":"rotateScene","light-sweep":"lightSweepScene"
+            "confetti":"confettiScene","card-3d":"rotateScene","light-sweep":"lightSweepScene",
+            "velvet-box":"velvetBoxScene"
         };
         var _sid = _sceneIds[_type];
         if (!_sid) return;
@@ -528,7 +529,7 @@ if (finalDesign) {
 
     /* Signature scenes take over — skip envelope styling entirely */
     if (!envScene) return;
-    if (["wax-seal","curtain","floral-paper","luxury-romance","celebration-pop","starry-night","door","stairs","envelope-seal","ribbon","wood-door","magic-wand","glowing-door","ancient-forest","old-book"].indexOf(openingType) !== -1) {
+    if (["wax-seal","curtain","floral-paper","luxury-romance","celebration-pop","starry-night","door","stairs","envelope-seal","ribbon","wood-door","magic-wand","glowing-door","ancient-forest","old-book","velvet-box"].indexOf(openingType) !== -1) {
         envScene.style.display = "none";
         return;
     }
@@ -2065,7 +2066,8 @@ var _openingStyle = (function() {
         "champagne":      { id: "champagneScene",   delay: 1700 },
         "confetti":       { id: "confettiScene",    delay: 1500 },
         "card-3d":        { id: "rotateScene",      delay: 1500 },
-        "light-sweep":    { id: "lightSweepScene",  delay: 1700 }
+        "light-sweep":    { id: "lightSweepScene",  delay: 1700 },
+        "velvet-box":     { id: "velvetBoxScene",   delay: 2600 }
     };
 
     var type = document.documentElement.getAttribute("data-opening") || "";
@@ -2153,6 +2155,14 @@ var _openingStyle = (function() {
         document.querySelectorAll(".scene-open-btn").forEach(function(btn) {
             btn.textContent = lunaT("invOpen");
         });
+
+        /* Velvet Jewel Box card back — names + date on the revealed card */
+        var vbNames = document.querySelector("#velvetBoxScene .vjb-card-names");
+        var vbDate = document.querySelector("#velvetBoxScene .vjb-card-date");
+        var vbEyebrow = document.querySelector("#velvetBoxScene .vjb-card-eyebrow");
+        if (vbNames) vbNames.textContent = lunaDisplayNames(invitation);
+        if (vbDate) vbDate.textContent = displayDate;
+        if (vbEyebrow) vbEyebrow.textContent = lunaT("invOpen");
     }
     fillAll();
 
@@ -2422,6 +2432,11 @@ function _openTriggers() {
     if (window.__lunaRibbon3D && typeof window.__lunaRibbon3D.play === "function") {
         window.__lunaRibbon3D.play();
     }
+    /* Velvet box: trigger lid lift animation via class */
+    try {
+        var vb = document.getElementById("velvetBoxScene");
+        if (vb) vb.classList.add("vjb-opened");
+    } catch(e) {}
 }
 
 openButton.addEventListener("click", _openInvitation);
