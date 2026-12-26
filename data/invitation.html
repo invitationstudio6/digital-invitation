@@ -37,6 +37,7 @@
     'henna':'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1200&q=80',
     'classic':'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=80',
     'luxe-gold':'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=1200&q=80',
+    'velvet-jewel-box':'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=1200&q=80',
     'velvet-rose':'https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=1200&q=80',
     'minimal-white':'https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1200&q=80',
     'vintage-romance':'https://images.unsplash.com/photo-1529634597503-139d3726fed5?auto=format&fit=crop&w=1200&q=80',
@@ -1008,39 +1009,61 @@
     <div class="sig-scene" id="velvetBoxScene" data-scene-for="velvet-box">
         <div class="vjb-bg"></div>
         <div class="vjb-light-beam"></div>
-        <div class="vjb-dust"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="vjb-box">
-            <div class="vjb-box-bottom">
-                <div class="vjb-box-front"></div>
-                <div class="vjb-box-side-l"></div>
-                <div class="vjb-box-side-r"></div>
-                <div class="vjb-box-top-inner"></div>
-                <div class="vjb-cushion">
-                    <div class="vjb-cushion-top"></div>
-                    <div class="vjb-cushion-side"></div>
-                    <div class="vjb-cushion-front"></div>
-                </div>
-                <div class="vjb-card">
-                    <div class="vjb-card-face">
-                        <div class="vjb-card-mono">L</div>
-                        <div class="vjb-card-line"></div>
+        <div class="vjb-dust">
+            <i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="vjb-stage">
+            <div class="vjb-floor-shadow"></div>
+            <div class="vjb-box">
+                <!-- Lower velvet tray (real 3D prism) -->
+                <div class="vjb-tray">
+                    <div class="vjb-face vjb-tray-front">
+                        <div class="vjb-tray-latch"><span></span></div>
                     </div>
-                    <div class="vjb-card-back">
-                        <small class="vjb-card-eyebrow"></small>
-                        <h1 class="vjb-card-names"></h1>
-                        <p class="vjb-card-date"></p>
+                    <div class="vjb-face vjb-tray-back"></div>
+                    <div class="vjb-face vjb-tray-left"></div>
+                    <div class="vjb-face vjb-tray-right"></div>
+                    <div class="vjb-face vjb-tray-bottom"></div>
+                    <div class="vjb-face vjb-tray-rim"></div>
+                </div>
+                <!-- Interior: cushion + rising invitation card -->
+                <div class="vjb-inside">
+                    <div class="vjb-cushion"><span class="vjb-cushion-stitch"></span></div>
+                    <div class="vjb-card">
+                        <div class="vjb-card-face">
+                            <span class="vjb-card-corner vjb-card-corner-tl"></span>
+                            <span class="vjb-card-corner vjb-card-corner-br"></span>
+                            <div class="vjb-card-mono">L</div>
+                            <div class="vjb-card-line"></div>
+                        </div>
+                        <div class="vjb-card-back">
+                            <small class="vjb-card-eyebrow"></small>
+                            <span class="vjb-card-diamond"></span>
+                            <h1 class="vjb-card-names"></h1>
+                            <p class="vjb-card-date"></p>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="vjb-box-lid">
-                <div class="vjb-lid-top"></div>
-                <div class="vjb-lid-front"></div>
-                <div class="vjb-lid-side-l"></div>
-                <div class="vjb-lid-side-r"></div>
-                <div class="vjb-clasp">
-                    <div class="vjb-clasp-base"></div>
-                    <div class="vjb-clasp-tongue"></div>
-                    <div class="vjb-clasp-gem"></div>
+                <!-- Back-hinged lid (real 3D prism with gold clasp) -->
+                <div class="vjb-lid">
+                    <div class="vjb-face vjb-lid-top">
+                        <span class="vjb-lid-frame"></span>
+                        <span class="vjb-lid-sheen"></span>
+                        <span class="vjb-lid-crest">L</span>
+                    </div>
+                    <div class="vjb-face vjb-lid-under"></div>
+                    <div class="vjb-face vjb-lid-front">
+                        <div class="vjb-clasp">
+                            <div class="vjb-clasp-plate"></div>
+                            <div class="vjb-clasp-gem"></div>
+                            <div class="vjb-clasp-glint"></div>
+                        </div>
+                    </div>
+                    <div class="vjb-face vjb-lid-back"></div>
+                    <div class="vjb-face vjb-lid-left"></div>
+                    <div class="vjb-face vjb-lid-right"></div>
                 </div>
             </div>
         </div>

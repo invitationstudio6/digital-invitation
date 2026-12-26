@@ -2067,7 +2067,7 @@ var _openingStyle = (function() {
         "confetti":       { id: "confettiScene",    delay: 1500 },
         "card-3d":        { id: "rotateScene",      delay: 1500 },
         "light-sweep":    { id: "lightSweepScene",  delay: 1700 },
-        "velvet-box":     { id: "velvetBoxScene",   delay: 2600 }
+        "velvet-box":     { id: "velvetBoxScene",   delay: 3400 }
     };
 
     var type = document.documentElement.getAttribute("data-opening") || "";
@@ -2174,6 +2174,23 @@ var _openingStyle = (function() {
     sceneEl.style.display = "";
     sceneEl.classList.add("active");
 
+    /* Velvet Jewel Box: gentle pointer-driven 3D tilt on the closed box,
+       giving the polished velvet & gold surfaces live specular response. */
+    if (type === "velvet-box") {
+        sceneEl.addEventListener("pointermove", function(e) {
+            if (sceneEl.classList.contains("vjb-opened")) return;
+            var r = sceneEl.getBoundingClientRect();
+            var nx = (e.clientX - r.left) / r.width - .5;
+            var ny = (e.clientY - r.top) / r.height - .5;
+            sceneEl.style.setProperty("--tilt-x", (nx * 12).toFixed(2) + "deg");
+            sceneEl.style.setProperty("--tilt-y", (-ny * 8).toFixed(2) + "deg");
+        });
+        sceneEl.addEventListener("pointerleave", function() {
+            sceneEl.style.setProperty("--tilt-x", "0deg");
+            sceneEl.style.setProperty("--tilt-y", "0deg");
+        });
+    }
+
     /* Re-apply the client's selected post-opening cover after the opening
        scene is activated, so template scene styles cannot replace it. */
     if (postOpeningHeroImage) {
@@ -2212,7 +2229,10 @@ var _openingStyle = (function() {
     /* On mobile / small screens, cap the pre-reveal wait so the invitation
        opens promptly — but keep enough time for the stairs scene to breathe. */
     if (window.matchMedia && window.matchMedia("(max-width: 768px)").matches) {
-        window.__lunaOpenDelay = Math.min(window.__lunaOpenDelay, 2600);
+        window.__lunaOpenDelay = Math.min(
+            window.__lunaOpenDelay,
+            type === "velvet-box" ? 3000 : 2600
+        );
     }
 
     /* Ambient decorations per scene type */
